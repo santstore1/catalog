@@ -1,0 +1,22 @@
+{
+  "shop_name": "Sant.store",
+  "categories": [
+    "Худи",
+    "Футболки",
+    "Штаны",
+    "Куртки",
+    "Обувь",
+    "Аксессуары"
+  ],
+  "languages": [
+    "pl",
+    "en",
+    "ru"
+  ],
+  "default_lang": "en",
+  "show_prices": false,
+  "currency": "zł",
+  "dm_link": "https://t.me/SantStore1?direct",
+  "sheet_csv_url": "",
+  "thumbs": true
+}

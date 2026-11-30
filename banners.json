@@ -1,0 +1,71 @@
+{
+  "strip": [
+    {
+      "until": "2026-12-06T12:00:00+01:00",
+      "text": "BLACK FRIDAY · Штаны 50–200 zł · остальное до −70%",
+      "text_en": "BLACK FRIDAY · Pants 50–200 zł · everything else up to −70%",
+      "text_pl": "BLACK FRIDAY · Spodnie 50–200 zł · reszta do −70%"
+    },
+    {
+      "text": "Ищете конкретную вещь? Напишите — закажем для вас",
+      "text_en": "Looking for something specific? Message us — we'll order it for you",
+      "text_pl": "Szukasz konkretnej rzeczy? Napisz — zamówimy ją dla ciebie"
+    }
+  ],
+  "slides": [
+    {
+      "id": "black-friday",
+      "from": "2026-11-29T12:00:00+01:00",
+      "until": "2026-12-06T12:00:00+01:00",
+      "style": "dark",
+      "countdown": true,
+      "kicker": "29.11 — 06.12",
+      "title": "BLACK FRIDAY",
+      "lines": [
+        "Штаны — 50–200 zł",
+        "Остальное — до −70%"
+      ],
+      "lines_en": [
+        "Pants — 50–200 zł",
+        "Everything else — up to −70%"
+      ],
+      "lines_pl": [
+        "Spodnie — 50–200 zł",
+        "Reszta — do −70%"
+      ],
+      "button": "Смотреть штаны",
+      "button_en": "Shop pants",
+      "button_pl": "Zobacz spodnie",
+      "action": {
+        "category": "Штаны"
+      }
+    },
+    {
+      "id": "order",
+      "style": "dark",
+      "kicker": "Под заказ",
+      "kicker_en": "Made to order",
+      "kicker_pl": "Na zamówienie",
+      "title": "Не нашли нужную вещь?",
+      "title_en": "Can't find what you're looking for?",
+      "title_pl": "Nie ma tego, czego szukasz?",
+      "lines": [
+        "Напишите нам — найдём и закажем её для вас"
+      ],
+      "lines_en": [
+        "Message us — we'll find it and order it for you"
+      ],
+      "lines_pl": [
+        "Napisz do nas — znajdziemy i zamówimy ją dla ciebie"
+      ],
+      "button": "Написать нам",
+      "button_en": "Message us",
+      "button_pl": "Napisz do nas",
+      "action": {
+        "dm": "Здравствуйте! Ищу вещь: ",
+        "dm_en": "Hello! I'm looking for: ",
+        "dm_pl": "Dzień dobry! Szukam: "
+      }
+    }
+  ]
+}
