@@ -48,7 +48,9 @@ export default function ProductView({ product: p, cfg, lang, isFav, onFav, onCat
   // после закрытия фото на весь экран галерея стоит на том же фото
   useEffect(() => { if (lightbox === null) scrollTo(photo, false); }, [lightbox]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    const onResize = () => scrollTo(photo, false);
+    // Telegram шлёт resize и при смене высоты окна; перематываем только при смене ширины, иначе свайп дёргается
+    let w = window.innerWidth;
+    const onResize = () => { if (window.innerWidth !== w) { w = window.innerWidth; scrollTo(photo, false); } };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   });
@@ -102,7 +104,8 @@ export default function ProductView({ product: p, cfg, lang, isFav, onFav, onCat
               }}>
                 {(n ? photos : [""]).map((u, i) => (
                   <div key={u || i} className="slide" onClick={() => { if (n) { setPhoto(i); openLightbox(i); } }}>
-                    {u && <Photo src={u} lazy={i > 0} onMissing={() => setBroken((b) => [...b, u])} />}
+                    {/* соседние фото грузим заранее, чтобы при свайпе они не появлялись рывком */}
+                    {u && <Photo src={u} lazy={Math.abs(i - photo) > 1} onMissing={() => setBroken((b) => [...b, u])} />}
                   </div>
                 ))}
               </div>
