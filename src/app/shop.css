@@ -106,6 +106,14 @@ body.reserve #v-catalog, body.reserve #v-product { padding-top: 32px; }  /* ме
 .slide-b.green::after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%;
   background: radial-gradient(circle, rgba(232,190,90,.5), transparent 70%); pointer-events: none; }
 .slide-b.green .b-title { font-size: 24px; }
+/* новогодний красный: золотое свечение и снежинки на фоне */
+.slide-b.red { background: linear-gradient(135deg, #a3161f, #5a0a10); color: #fff; }
+.slide-b.red::after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,214,120,.45), transparent 70%); pointer-events: none; }
+.slide-b.red::before { content: "❄ ❅ ❆"; position: absolute; right: 18px; bottom: 10px; font-size: 44px; letter-spacing: 10px;
+  color: #fff; opacity: .16; pointer-events: none; }
+@media (min-width: 900px) { .slide-b.red::before { font-size: 72px; right: 40px; } }
+.slide-b.red .b-timer { color: #ffd98a; }
 @media (min-width: 900px) { .slide-b.green .b-title { font-size: 34px; } }
 .b-kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
 .b-title { font-size: 30px; font-weight: 900; letter-spacing: -.01em; line-height: 1.05; }

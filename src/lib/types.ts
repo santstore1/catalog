@@ -34,7 +34,7 @@ export type Config = {
 export type Banner = Raw & {
   from?: string;
   until?: string;
-  style?: "dark" | "light" | "green";
+  style?: "dark" | "light" | "green" | "red";
   countdown?: boolean;
   action?: Raw & { category?: string };
 };

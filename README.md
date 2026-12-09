@@ -104,7 +104,7 @@ npm run lint
 - `slides` — большие баннеры на главной.
 
 У каждого можно задать `from` и `until` (дата и время ISO): вне этого периода баннер скрыт.
-У слайда есть `style` (`dark`, `light` или `green`), `kicker`, `title`, `lines`, `button`, `countdown: true`
+У слайда есть `style` (`dark`, `light`, `green` или `red`), `kicker`, `title`, `lines`, `button`, `countdown: true`
 (таймер до `until`) и `action`: `{ "category": "Штаны" }` открывает категорию,
 `{ "dm": "Текст" }` открывает личку с этим текстом.
 
