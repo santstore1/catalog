@@ -217,6 +217,10 @@ html, body { overflow-x: clip; }
 /* номера страниц каталога */
 .pager { padding: 4px 16px 24px; }
 .pager a { cursor: pointer; }
+/* кнопки страниц с рамкой, текущая — залитая, чтобы переключатель не сливался с фоном */
+.pager a { border: 1.5px solid var(--line); background: var(--bg); color: var(--text); border-radius: 12px; min-width: 40px; height: 40px; font-weight: 600; }
+.pager a[aria-current="page"] { background: var(--btn); color: var(--btn-text); border-color: var(--btn); }
+.pager { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
 
 /* таблица размеров обуви */
 .chart-btn { margin-top: 10px; font-size: 14px; color: var(--hint); text-decoration: underline; text-underline-offset: 3px; }
