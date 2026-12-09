@@ -8,11 +8,12 @@
     },
     {
       "until": "2027-01-01T00:00:00+01:00",
-      "text": "🎁 Ищете подарок? Напишите — подберём по размеру и бюджету",
-      "text_en": "🎁 Looking for a gift? Message us — we'll pick one by size and budget",
-      "text_pl": "🎁 Szukasz prezentu? Napisz — dobierzemy go do rozmiaru i budżetu"
+      "text": "🎁 Ищете подарок или конкретную вещь? Напишите — подберём или закажем",
+      "text_en": "🎁 Looking for a gift or something specific? Message us — we'll pick or order it",
+      "text_pl": "🎁 Szukasz prezentu lub konkretnej rzeczy? Napisz — dobierzemy lub zamówimy"
     },
     {
+      "from": "2027-01-01T00:00:00+01:00",
       "text": "Ищете конкретную вещь? Напишите — закажем для вас",
       "text_en": "Looking for something specific? Message us — we'll order it for you",
       "text_pl": "Szukasz konkretnej rzeczy? Napisz — zamówimy ją dla ciebie"
@@ -60,13 +61,13 @@
       "title_en": "Not sure what to give?",
       "title_pl": "Nie wiesz, co podarować?",
       "lines": [
-        "Напишите размер и бюджет — подберём вещь и отложим её для вас"
+        "Напишите размер и бюджет — подберём из наличия или закажем под вас"
       ],
       "lines_en": [
-        "Tell us the size and budget — we'll pick something and hold it for you"
+        "Tell us the size and budget — we'll pick from stock or order it for you"
       ],
       "lines_pl": [
-        "Podaj rozmiar i budżet — dobierzemy rzecz i zarezerwujemy ją dla ciebie"
+        "Podaj rozmiar i budżet — dobierzemy coś z dostępnych lub zamówimy dla ciebie"
       ],
       "button": "Подобрать подарок",
       "button_en": "Find a gift",
@@ -79,6 +80,7 @@
     },
     {
       "id": "order",
+      "from": "2027-01-01T00:00:00+01:00",
       "style": "dark",
       "kicker": "Под заказ",
       "kicker_en": "Made to order",
