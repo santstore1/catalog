@@ -1,10 +1,16 @@
 {
   "strip": [
     {
-      "until": "2026-12-06T12:00:00+01:00",
-      "text": "BLACK FRIDAY · Штаны 50–200 zł · остальное до −70%",
-      "text_en": "BLACK FRIDAY · Pants 50–200 zł · everything else up to −70%",
-      "text_pl": "BLACK FRIDAY · Spodnie 50–200 zł · reszta do −70%"
+      "until": "2027-01-01T00:00:00+01:00",
+      "text": "🎄 Новогодняя распродажа · скидки до −70% · до 31 декабря",
+      "text_en": "🎄 New Year sale · up to −70% · until December 31",
+      "text_pl": "🎄 Wyprzedaż noworoczna · rabaty do −70% · do 31 grudnia"
+    },
+    {
+      "until": "2027-01-01T00:00:00+01:00",
+      "text": "🎁 Ищете подарок? Напишите — подберём по размеру и бюджету",
+      "text_en": "🎁 Looking for a gift? Message us — we'll pick one by size and budget",
+      "text_pl": "🎁 Szukasz prezentu? Napisz — dobierzemy go do rozmiaru i budżetu"
     },
     {
       "text": "Ищете конкретную вещь? Напишите — закажем для вас",
@@ -14,30 +20,61 @@
   ],
   "slides": [
     {
-      "id": "black-friday",
-      "from": "2026-11-29T12:00:00+01:00",
-      "until": "2026-12-06T12:00:00+01:00",
+      "id": "new-year-sale",
+      "until": "2027-01-01T00:00:00+01:00",
       "style": "dark",
       "countdown": true,
-      "kicker": "29.11 — 06.12",
-      "title": "BLACK FRIDAY",
+      "kicker": "До 31 декабря",
+      "kicker_en": "Until December 31",
+      "kicker_pl": "Do 31 grudnia",
+      "title": "НОВОГОДНЯЯ РАСПРОДАЖА",
+      "title_en": "NEW YEAR SALE",
+      "title_pl": "WYPRZEDAŻ NOWOROCZNA",
       "lines": [
-        "Штаны — 50–200 zł",
-        "Остальное — до −70%"
+        "Скидки до −70%",
+        "Успейте до Нового года 🎄"
       ],
       "lines_en": [
-        "Pants — 50–200 zł",
-        "Everything else — up to −70%"
+        "Up to −70% off",
+        "Grab it before the New Year 🎄"
       ],
       "lines_pl": [
-        "Spodnie — 50–200 zł",
-        "Reszta — do −70%"
+        "Rabaty do −70%",
+        "Zdąż przed Nowym Rokiem 🎄"
       ],
-      "button": "Смотреть штаны",
-      "button_en": "Shop pants",
-      "button_pl": "Zobacz spodnie",
+      "button": "Смотреть куртки",
+      "button_en": "Shop jackets",
+      "button_pl": "Zobacz kurtki",
       "action": {
-        "category": "Штаны"
+        "category": "Куртки"
+      }
+    },
+    {
+      "id": "gift",
+      "until": "2027-01-01T00:00:00+01:00",
+      "style": "light",
+      "kicker": "Подарок к Новому году",
+      "kicker_en": "New Year gift",
+      "kicker_pl": "Prezent na Nowy Rok",
+      "title": "Не знаете, что подарить?",
+      "title_en": "Not sure what to give?",
+      "title_pl": "Nie wiesz, co podarować?",
+      "lines": [
+        "Напишите размер и бюджет — подберём вещь и отложим её для вас"
+      ],
+      "lines_en": [
+        "Tell us the size and budget — we'll pick something and hold it for you"
+      ],
+      "lines_pl": [
+        "Podaj rozmiar i budżet — dobierzemy rzecz i zarezerwujemy ją dla ciebie"
+      ],
+      "button": "Подобрать подарок",
+      "button_en": "Find a gift",
+      "button_pl": "Dobierz prezent",
+      "action": {
+        "dm": "Здравствуйте! Ищу подарок. Размер: , бюджет: ",
+        "dm_en": "Hello! I'm looking for a gift. Size: , budget: ",
+        "dm_pl": "Dzień dobry! Szukam prezentu. Rozmiar: , budżet: "
       }
     },
     {
