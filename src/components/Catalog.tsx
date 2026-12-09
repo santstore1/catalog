@@ -77,7 +77,6 @@ export default function Catalog({ cfg, lang, products, banners, failed, loading,
     <button key={k} className={"chip" + (on ? " active" : "")} onClick={click}>{name}</button>
   );
   const toggleCat = (k: string) => set({ favs: false, sub: ALL, cats: f.cats.includes(k) ? f.cats.filter((c) => c !== k) : [...f.cats, k] });
-  const showBanners = !f.cats.length && !favsOn && !f.q;
 
   const meta = (p: Product) => {
     const sizes = items(p.raw, "sizes", lang), colors = items(p.raw, "colors", lang);
@@ -94,7 +93,8 @@ export default function Catalog({ cfg, lang, products, banners, failed, loading,
             <input type="search" autoComplete="off" placeholder={t("search")} value={f.q} onChange={(e) => set({ q: e.target.value })} />
           </div>
         </div>
-        {showBanners && <BannerSlides slides={banners} lang={lang} onCategory={(c) => { set({ cats: [c], favs: false, sub: ALL }); window.scrollTo({ top: 0 }); }} dm={dm} />}
+        {/* баннеры видны всегда, в том числе при выбранной категории и поиске */}
+        <BannerSlides slides={banners} lang={lang} onCategory={(c) => { set({ cats: [c], favs: false, sub: ALL }); window.scrollTo({ top: 0 }); }} dm={dm} />
 
         <div className="chips">
           {chip(ALL, t("all"), !f.cats.length && !favsOn, () => set({ cats: [], favs: false, sub: ALL }))}
