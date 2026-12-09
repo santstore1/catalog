@@ -52,7 +52,7 @@
     {
       "id": "gift",
       "until": "2027-01-01T00:00:00+01:00",
-      "style": "light",
+      "style": "green",
       "kicker": "Подарок к Новому году",
       "kicker_en": "New Year gift",
       "kicker_pl": "Prezent na Nowy Rok",

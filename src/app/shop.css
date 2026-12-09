@@ -100,7 +100,13 @@ body.reserve #v-catalog, body.reserve #v-product { padding-top: 32px; }  /* ме
 .slide-b.dark { background: #0d0d0d; color: #fff; }
 .slide-b.dark::after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%;
   background: radial-gradient(circle, rgba(229,72,77,.55), transparent 70%); pointer-events: none; }
-.slide-b.light { background: #efece6; color: #141414; }
+.slide-b.light { background: #efece6; color: #141414; box-shadow: inset 0 0 0 1px var(--line); }
+/* праздничный тёмно-зелёный с золотым свечением — заметен на белом фоне */
+.slide-b.green { background: linear-gradient(135deg, #12402f, #0a2219); color: #fff; }
+.slide-b.green::after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,190,90,.5), transparent 70%); pointer-events: none; }
+.slide-b.green .b-title { font-size: 24px; }
+@media (min-width: 900px) { .slide-b.green .b-title { font-size: 34px; } }
 .b-kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
 .b-title { font-size: 30px; font-weight: 900; letter-spacing: -.01em; line-height: 1.05; }
 .slide-b.light .b-title { font-size: 24px; }

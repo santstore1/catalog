@@ -88,7 +88,7 @@ export default function BannerSlides({ slides, lang, onCategory, dm }: {
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={(e) => drag.current && onUp(e)}
         >
           {active.map((x, k) => (
-            <div key={String(x.id ?? k)} className={"slide-b " + (x.style === "dark" ? "dark" : "light")}>
+            <div key={String(x.id ?? k)} className={"slide-b " + (x.style ?? "light")}>
               {text(x, "kicker", lang) && <div className="b-kicker">{text(x, "kicker", lang)}</div>}
               <div className="b-title">{text(x, "title", lang)}</div>
               <div className="b-lines">{list(pick(x, "lines", lang)).map((l) => <div key={l}>{l}</div>)}</div>
