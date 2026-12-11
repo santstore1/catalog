@@ -14,6 +14,11 @@ const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
 );
 
+const UP: Record<string, string> = { XXS: "XS", XS: "S", S: "M", M: "L", L: "XL", XL: "XXL", XXL: "XXXL" };
+const LETTERS = /^(XXS|XXL|XS|XL|S|M|L)(\s*[–-]\s*(XXS|XXL|XS|XL|S|M|L))?$/i;
+/** мужской буквенный размер -> примерный женский: "S" -> "M", "L-XL" -> "XL-XXL" */
+const toWomens = (s: string) => s.replace(/XXS|XXL|XS|XL|S|M|L/gi, (x) => UP[x.toUpperCase()]);
+
 type Props = {
   product: Product; cfg: Config; lang: Lang; isFav: boolean; onFav: () => void; onCategory: (c?: string) => void;
   lightbox: number | null; openLightbox: (i: number) => void; closeLightbox: () => void;
@@ -78,6 +83,9 @@ export default function ProductView({ product: p, cfg, lang, isFav, onFav, onCat
   // в какой сетке размер: у унисекса — мужская; у аксессуаров и где сетка уже вписана в размер — не пишем
   const sizeSys = p.gender && p.category !== "Аксессуары" && !/муж|жен|men|męsk|dams/i.test(text(p.raw, "sizes", lang))
     ? (p.gender === "women" ? "women" : "men") : "";
+  // унисекс в мужской сетке: буквенный размер переводим в женский, примерно на размер больше
+  const womens = p.gender === "unisex" && sizeSys === "men" && OPTS[0].vals.length > 0 && OPTS[0].vals.every((s) => LETTERS.test(s))
+    ? OPTS[0].vals.map(toWomens).join(", ") : "";
   const title = text(p.raw, "title", lang);
   const fit = text(p.raw, "fit", lang);
   const desc = text(p.raw, "description", lang);
@@ -139,12 +147,16 @@ export default function ProductView({ product: p, cfg, lang, isFav, onFav, onCat
             <div ref={optsRef}>
               {OPTS.filter((o) => o.vals.length).map((o) => (
                 <div key={o.field}>
-                  <div className="label">{o.label}{o.field === "sizes" && sizeSys && <span className="size-sys">{sizeSys === "women" ? "♀" : "♂"} {t(`sizeSys.${sizeSys}`)}</span>}</div>
+                  <div className="label">{o.label}{o.field === "sizes" && sizeSys && <span className="size-sys">{sizeSys === "women" ? "♀" : "♂"} {t(`sizeSys.${sizeSys}`)}</span>}
+                    {o.field === "sizes" && womens && <span className="size-sys">≈ {t("sizeWomens", { s: womens })}</span>}</div>
                   <div className={"sizes" + (shake === o.field ? " shake" : "")} data-f={o.field}>
                     {o.vals.map((v, i) => (
                       <button key={v + i} className={"size" + (sel[o.field] === i ? " active" : "")} onClick={() => choose(o.field, i)}>{v}</button>
                     ))}
                   </div>
+                  {o.field === "sizes" && p.gender === "unisex" && sizeSys && (
+                    <div className="size-note">{womens && t("sizeApprox") + " "}{t("sizeAsk")} <button onClick={buy}>{t("sizeAskBtn")}</button></div>
+                  )}
                 </div>
               ))}
             </div>
