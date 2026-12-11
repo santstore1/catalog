@@ -29,6 +29,8 @@
   "copied": "Wiadomość skopiowana — wklej ją w czacie",
   "endsIn": "Do końca: {d, plural, =0 {} other {# d }}{h} godz. {m} min",
   "gender": { "all": "Wszystko", "men": "Męskie", "women": "Damskie", "unisex": "Unisex" },
+  "msgAskSize": "Dzień dobry! Proszę o dokładne wymiary tej rzeczy — czy będzie pasować na rozmiar damski?",
+  "msgAskPriceToo": "I proszę o cenę.",
   "sizeWomens": "damski {s}",
   "sizeApprox": "Przeliczenie rozmiaru jest orientacyjne.",
   "sizeAsk": "Dokładne wymiary sprawdź u sprzedawcy.",

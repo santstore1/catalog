@@ -29,6 +29,8 @@
   "copied": "Message copied — paste it in the chat",
   "endsIn": "Ends in: {d, plural, =0 {} other {#d }}{h}h {m} min",
   "gender": { "all": "All", "men": "Men", "women": "Women", "unisex": "Unisex" },
+  "msgAskSize": "Hi! Could you tell me the exact measurements of this item — would it fit a women's size?",
+  "msgAskPriceToo": "And the price, please.",
   "sizeWomens": "women's {s}",
   "sizeApprox": "Size conversion is approximate.",
   "sizeAsk": "Ask the seller for exact measurements.",

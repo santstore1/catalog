@@ -90,6 +90,14 @@ export default function ProductView({ product: p, cfg, lang, isFav, onFav, onCat
   const fit = text(p.raw, "fit", lang);
   const desc = text(p.raw, "description", lang);
   const sizes = OPTS[0].vals;
+  // «Написать» у подсказки про размер: спрашиваем замеры, а не цену
+  const askSize = () => {
+    notify("success");
+    const s = sizes[sel.sizes ?? 0];
+    const sys = t(`sizeSys.${sizeSys}`) + (womens ? `, ≈ ${t("sizeWomens", { s: toWomens(s) })}` : "");
+    dm([t("msgAskSize"), `• ${title}`, `${t("msgSize")}: ${s} (${sys})`,
+      hasPrice(p, cfg) ? `${t("msgPrice")}: ${money(p.price, cfg, lang)}` : t("msgAskPriceToo")].join("\n"));
+  };
   const cta = !p.inStock ? t("outOfStock") : hasPrice(p, cfg) ? t("buy") : t("buyAsk");
   const actions = (
     <>
@@ -155,7 +163,7 @@ export default function ProductView({ product: p, cfg, lang, isFav, onFav, onCat
                     ))}
                   </div>
                   {o.field === "sizes" && p.gender === "unisex" && sizeSys && (
-                    <div className="size-note">{womens && t("sizeApprox") + " "}{t("sizeAsk")} <button onClick={buy}>{t("sizeAskBtn")}</button></div>
+                    <div className="size-note">{womens && t("sizeApprox") + " "}{t("sizeAsk")} <button onClick={askSize}>{t("sizeAskBtn")}</button></div>
                   )}
                 </div>
               ))}
