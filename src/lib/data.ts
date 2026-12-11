@@ -81,9 +81,16 @@ const getJSON = (url: string) => fetch(url, { cache: "no-store" }).then((r) => {
 /** Файлы лежат рядом с сайтом (папка public), поэтому пути относительные. */
 export async function loadShop(): Promise<{ cfg: Config; products: Product[] }> {
   const cfg: Config = await getJSON("config.json");
-  const raw: Raw[] = cfg.sheet_csv_url
-    ? parseCSV(await fetch(cfg.sheet_csv_url, { cache: "no-store" }).then((r) => r.text()))
-    : await getJSON("products.json");
+  let raw: Raw[] = [];
+  if (cfg.sheet_csv_url) {
+    try {
+      const r = await fetch(cfg.sheet_csv_url, { cache: "no-store" });
+      const rows = r.ok ? parseCSV(await r.text()) : [];
+      if (rows.some((x) => x.title)) raw = rows; // вместо таблицы может прийти страница ошибки Google
+    } catch { /* Google не ответил — ниже возьмём запасной список */ }
+  }
+  // запасной список вещей, если таблица не подключена или недоступна
+  if (!raw.length) raw = await getJSON("products.json");
   const products = raw
     .map(normalize)
     .filter((p) => ["title", "title_ru", "title_en", "title_pl"].some((k) => p.raw[k]));

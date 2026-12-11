@@ -19,6 +19,6 @@
   "show_prices": false,
   "currency": "zł",
   "dm_link": "https://t.me/SantStore1?direct",
-  "sheet_csv_url": "",
+  "sheet_csv_url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSlrP0hTl83FIOhdYGWg483q00PGtXIbDMKDwAnkyQDWgxeuvcyOOFILbOHgdCT0HdWLaP6dLvKzYXF/pub?gid=1001&single=true&output=csv",
   "thumbs": true
 }
