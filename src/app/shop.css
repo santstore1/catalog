@@ -158,6 +158,8 @@ body.reserve #v-catalog, body.reserve #v-product { padding-top: 32px; }  /* ме
 .thumbs button.on { border-color: var(--text); opacity: 1; }
 .thumbs img { width: 100%; height: 100%; object-fit: contain; }
 h1 { font-weight: 700; font-size: 24px; margin: 0 0 6px; letter-spacing: -.01em; line-height: 1.2; }
+.p-gender { font-size: 13px; color: var(--hint); margin: 0 0 8px; }
+.size-sys { margin-left: 8px; padding: 2px 8px; border-radius: 10px; background: var(--bg2); color: var(--text); font-size: 12px; }
 .p-price { font-size: 20px; font-weight: 800; }
 .p-price .ask { font-size: 16px; }
 .label { font-size: 13px; color: var(--hint); margin: 18px 0 8px; }

@@ -69,12 +69,15 @@ export default function ProductView({ product: p, cfg, lang, isFav, onFav, onCat
       notify("error"); toast(missing.pick); return;
     }
     notify("success");
-    const chosen = OPTS.filter((o) => sel[o.field] !== undefined).map((o) => `${o.msg}: ${o.vals[sel[o.field]]}`);
+    const chosen = OPTS.filter((o) => sel[o.field] !== undefined).map((o) => `${o.msg}: ${o.vals[sel[o.field]]}${o.field === "sizes" && sizeSys ? ` (${t(`sizeSys.${sizeSys}`)})` : ""}`);
     const priced = hasPrice(p, cfg);
     dm([priced ? t("msgHello") : t("msgHelloAsk"), `• ${text(p.raw, "title", lang)}`, ...chosen,
       priced ? `${t("msgPrice")}: ${money(p.price, cfg, lang)}` : ""].filter(Boolean).join("\n"));
   };
 
+  // в какой сетке размер: у унисекса — мужская; у аксессуаров и где сетка уже вписана в размер — не пишем
+  const sizeSys = p.gender && p.category !== "Аксессуары" && !/муж|жен|men|męsk|dams/i.test(text(p.raw, "sizes", lang))
+    ? (p.gender === "women" ? "women" : "men") : "";
   const title = text(p.raw, "title", lang);
   const fit = text(p.raw, "fit", lang);
   const desc = text(p.raw, "description", lang);
@@ -131,11 +134,12 @@ export default function ProductView({ product: p, cfg, lang, isFav, onFav, onCat
 
           <div>
             <h1>{title}</h1>
+            {p.gender && <div className="p-gender">{{ men: "♂", women: "♀" }[p.gender] ?? "⚥"} {t(`gender.${p.gender}`)}</div>}
             <div className="p-price"><PriceTag p={p} cfg={cfg} lang={lang} /></div>
             <div ref={optsRef}>
               {OPTS.filter((o) => o.vals.length).map((o) => (
                 <div key={o.field}>
-                  <div className="label">{o.label}</div>
+                  <div className="label">{o.label}{o.field === "sizes" && sizeSys && <span className="size-sys">{sizeSys === "women" ? "♀" : "♂"} {t(`sizeSys.${sizeSys}`)}</span>}</div>
                   <div className={"sizes" + (shake === o.field ? " shake" : "")} data-f={o.field}>
                     {o.vals.map((v, i) => (
                       <button key={v + i} className={"size" + (sel[o.field] === i ? " active" : "")} onClick={() => choose(o.field, i)}>{v}</button>
