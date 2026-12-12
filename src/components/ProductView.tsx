@@ -9,16 +9,11 @@ import { hasPrice, money, PriceTag } from "./price";
 import Lightbox from "./Lightbox";
 import Photo from "./Photo";
 import SizeChart, { isShoe } from "./SizeChart";
+import { LETTERS, sizeSystem, toWomens } from "@/lib/sizes";
 
 const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
 );
-
-// мужской -> женский: +2 размера (Arc'teryx Atom: муж. S = жен. L)
-const UP: Record<string, string> = { XXS: "S", XS: "M", S: "L", M: "XL", L: "XXL", XL: "XXXL", XXL: "4XL" };
-const LETTERS = /^(XXS|XXL|XS|XL|S|M|L)(\s*[–-]\s*(XXS|XXL|XS|XL|S|M|L))?$/i;
-/** мужской буквенный размер -> примерный женский: "S" -> "L", "L-XL" -> "XXL-XXXL" */
-const toWomens = (s: string) => s.replace(/XXS|XXL|XS|XL|S|M|L/gi, (x) => UP[x.toUpperCase()]);
 
 type Props = {
   product: Product; cfg: Config; lang: Lang; isFav: boolean; onFav: () => void; onCategory: (c?: string) => void;
@@ -81,9 +76,7 @@ export default function ProductView({ product: p, cfg, lang, isFav, onFav, onCat
       priced ? `${t("msgPrice")}: ${money(p.price, cfg, lang)}` : ""].filter(Boolean).join("\n"));
   };
 
-  // в какой сетке размер: у унисекса — мужская; у аксессуаров и где сетка уже вписана в размер — не пишем
-  const sizeSys = p.gender && p.category !== "Аксессуары" && !/муж|жен|men|męsk|dams/i.test(text(p.raw, "sizes", lang))
-    ? (p.gender === "women" ? "women" : "men") : "";
+  const sizeSys = sizeSystem(p, lang);
   // унисекс в мужской сетке: буквенный размер переводим в женский, примерно на размер больше
   const womens = p.gender === "unisex" && sizeSys === "men" && OPTS[0].vals.length > 0 && OPTS[0].vals.every((s) => LETTERS.test(s))
     ? OPTS[0].vals.map(toWomens).join(", ") : "";

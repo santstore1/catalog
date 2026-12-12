@@ -7,6 +7,7 @@ import { hasPrice, money, onSale, PriceTag } from "./price";
 import BannerSlides from "./Banners";
 import Pager from "./Pager";
 import Photo from "./Photo";
+import { LETTERS, sizeSystem, toWomens } from "@/lib/sizes";
 
 export const ALL = "__all";
 const SORTS = ["new", "cheap", "exp", "sale"] as const;
@@ -80,6 +81,9 @@ export default function Catalog({ cfg, lang, products, banners, failed, loading,
 
   const meta = (p: Product) => {
     const sizes = items(p.raw, "sizes", lang), colors = items(p.raw, "colors", lang);
+    // унисекс: видно, что размер мужской, и примерный женский — иначе в «Женском» S читается как женский
+    if (sizes.length && p.gender === "unisex" && sizeSystem(p, lang) === "men")
+      return sizes.every((s) => LETTERS.test(s)) ? `${sizes.join(" · ")} ♂ ≈ ${sizes.map(toWomens).join(" · ")} ♀` : `${sizes.join(" · ")} ♂`;
     if (sizes.length) return sizes.join(" · ");
     if (colors.length > 1) return t("colorsN", { count: colors.length });
     return colors[0] ?? "";
