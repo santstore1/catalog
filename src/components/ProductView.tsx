@@ -14,9 +14,10 @@ const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
 );
 
-const UP: Record<string, string> = { XXS: "XS", XS: "S", S: "M", M: "L", L: "XL", XL: "XXL", XXL: "XXXL" };
+// мужской -> женский: +2 размера (Arc'teryx Atom: муж. S = жен. L)
+const UP: Record<string, string> = { XXS: "S", XS: "M", S: "L", M: "XL", L: "XXL", XL: "XXXL", XXL: "4XL" };
 const LETTERS = /^(XXS|XXL|XS|XL|S|M|L)(\s*[–-]\s*(XXS|XXL|XS|XL|S|M|L))?$/i;
-/** мужской буквенный размер -> примерный женский: "S" -> "M", "L-XL" -> "XL-XXL" */
+/** мужской буквенный размер -> примерный женский: "S" -> "L", "L-XL" -> "XXL-XXXL" */
 const toWomens = (s: string) => s.replace(/XXS|XXL|XS|XL|S|M|L/gi, (x) => UP[x.toUpperCase()]);
 
 type Props = {
