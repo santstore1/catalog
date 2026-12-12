@@ -68,7 +68,7 @@ body.reserve #v-catalog, body.reserve #v-product { padding-top: 32px; }  /* ме
 @media (hover: hover) { .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); } }
 .img { position: relative; aspect-ratio: 3/4; background: var(--photo-bg); }
 .img img { width: 100%; height: 100%; object-fit: contain; }
-.img.out img { opacity: .45; }
+.img.out img { opacity: .55; }
 .fav { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%;
   background: rgba(255,255,255,.92); box-shadow: 0 1px 4px rgba(0,0,0,.18); display: grid; place-items: center; font-size: 15px; }
 .tag { position: absolute; left: 8px; top: 8px; padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; background: var(--danger); color: #fff; }

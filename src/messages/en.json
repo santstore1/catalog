@@ -11,7 +11,7 @@
   "size": "Size",
   "color": "Colour",
   "description": "Description",
-  "outOfStock": "Out of stock",
+  "outOfStock": "SOLD",
   "buy": "💬 Message to buy",
   "buyAsk": "💬 Ask for price",
   "priceOnRequest": "Price on request",

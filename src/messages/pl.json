@@ -11,7 +11,7 @@
   "size": "Rozmiar",
   "color": "Kolor",
   "description": "Opis",
-  "outOfStock": "Brak w magazynie",
+  "outOfStock": "SOLD",
   "buy": "💬 Napisz, aby kupić",
   "buyAsk": "💬 Zapytaj o cenę",
   "priceOnRequest": "Cena na zapytanie",

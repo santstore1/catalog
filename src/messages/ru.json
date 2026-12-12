@@ -11,7 +11,7 @@
   "size": "Размер",
   "color": "Цвет",
   "description": "Описание",
-  "outOfStock": "Нет в наличии",
+  "outOfStock": "SOLD",
   "buy": "💬 Написать, чтобы купить",
   "buyAsk": "💬 Уточнить цену",
   "priceOnRequest": "Цена по запросу",
