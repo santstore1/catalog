@@ -35,9 +35,9 @@ body.reserve #v-catalog, body.reserve #v-product { padding-top: 32px; }  /* ме
 .strip-in.fade { opacity: 0; transform: translateY(-6px); }
 .bar-in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 8px 12px; min-height: 54px; }
 .bar-l { justify-self: start; } .bar-r { justify-self: end; }
-.logo { font-size: 21px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; padding: 4px 6px; }
+.logo { font-size: 21px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; line-height: 1.1; min-width: 0; text-align: center; padding: 4px 6px; }
 @media (hover: hover) { .logo:hover { opacity: .7; } }
-@media (max-width: 420px) { .back span { display: none; } .logo { font-size: 18px; letter-spacing: .04em; } .bar-in { padding: 8px 10px; } .bar-r .langs button { padding: 5px 6px; font-size: 11px; } }
+@media (max-width: 420px) { .back span { display: none; } .logo { font-size: 16px; letter-spacing: .04em; } .bar-in { padding: 8px 10px; grid-template-columns: auto minmax(0, 1fr) auto; } .bar-r .langs button { padding: 5px 6px; font-size: 11px; } }
 @media (max-width: 370px) { .logo { font-size: 16px; letter-spacing: .02em; } .bar-r .langs { padding: 2px; } .bar-r .langs button { padding: 4px 5px; } }
 @media (max-width: 340px) { .logo { font-size: 14px; letter-spacing: 0; } .bar-in { gap: 4px; padding: 8px 6px; } }
 /* ---------- поиск и фильтры ---------- */

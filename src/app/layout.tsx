@@ -3,7 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import "./shop.css";
 
-export const metadata: Metadata = { title: "Sant.store" };
+export const metadata: Metadata = { title: "Sant.store × humanraceeei" };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
