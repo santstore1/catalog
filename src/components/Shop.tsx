@@ -73,9 +73,9 @@ function App({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
     if ((history.state as NavState | null)?.v) history.back();
     else { history.replaceState({}, ""); setNav({}); }
   };
-  // логотип и хлебные крошки: на главную каталога (или в одну категорию), фильтры сбрасываются
+  // логотип: в начало каталога, выбранные фильтры остаются; хлебные крошки: только эта категория
   const goHome = (cat?: string) => {
-    setFilters({ ...NO_FILTERS, cats: cat ? [cat] : [] });
+    setFilters((f) => (cat ? { ...NO_FILTERS, cats: [cat] } : { ...f, page: 1 }));
     catalogScroll.current = 0;
     if (nav.v === "product") goBack(); else window.scrollTo({ top: 0, behavior: "smooth" });
   };
