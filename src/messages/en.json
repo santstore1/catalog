@@ -7,7 +7,6 @@
   "items": "{count, plural, one {# item} other {# items}}",
   "colorsN": "{count, plural, one {# colour} other {# colours}}",
   "nothing": "Nothing found",
-  "loadError": "Couldn't load the catalog",
   "size": "Size",
   "color": "Colour",
   "description": "Description",

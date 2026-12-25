@@ -5,6 +5,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule: # каталог вшит в страницу при сборке: пересобираем, чтобы первый экран не отставал от таблицы
+    - cron: "17 */3 * * *"
   workflow_dispatch: # кнопка «Run workflow» во вкладке Actions — пересобрать вручную
 
 permissions:

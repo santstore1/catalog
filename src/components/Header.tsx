@@ -8,12 +8,12 @@ import { LANGS, type Banner, type Config, type Lang } from "@/lib/types";
 const LANG_LABELS: Record<Lang, string> = { ru: "RU", en: "EN", pl: "PL" };
 
 type Props = {
-  cfg: Config; lang: Lang; onLang: (l: Lang) => void; strip: Banner[];
+  cfg: Config; lang: Lang; onLang: (l: Lang) => void; strip: Banner[]; now: number;
   showBack: boolean; onBack: () => void; onLogo: () => void;
 };
 
 /** Шапка на всех страницах: «назад», логотип по центру, языки, бегущая полоса объявлений. */
-export default function Header({ cfg, lang, onLang, strip, showBack, onBack, onLogo }: Props) {
+export default function Header({ cfg, lang, onLang, strip, now, showBack, onBack, onLogo }: Props) {
   const t = useTranslations();
   const langs = cfg.languages ?? [...LANGS];
   return (
@@ -38,17 +38,17 @@ export default function Header({ cfg, lang, onLang, strip, showBack, onBack, onL
           )}
         </div>
       </div>
-      <Strip items={strip} lang={lang} />
+      <Strip items={strip} now={now} lang={lang} />
     </div>
   );
 }
 
 /** Полоса под шапкой. Видна, только когда большого баннера нет на экране; фраза меняется каждые 9 секунд. */
-function Strip({ items, lang }: { items: Banner[]; lang: Lang }) {
+function Strip({ items, now, lang }: { items: Banner[]; now: number; lang: Lang }) {
   const [i, setI] = useState(0);
   const [fade, setFade] = useState(false);
   const [show, setShow] = useState(false);
-  const active = items.filter((x) => isActive(x));
+  const active = items.filter((x) => isActive(x, now));
 
   useEffect(() => {
     const update = () => {

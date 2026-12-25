@@ -24,12 +24,12 @@ export type Filters = {
 export const NO_FILTERS: Filters = { cats: [], favs: false, sub: ALL, q: "", sort: "new", gender: "", page: 1 };
 
 type Props = {
-  cfg: Config; lang: Lang; products: Product[]; banners: Banner[]; failed: boolean; loading: boolean;
+  cfg: Config; lang: Lang; products: Product[]; banners: Banner[]; now: number;
   filters: Filters; setFilters: (f: Filters) => void; favs: string[]; onFav: (id: string) => void;
   onOpen: (id: string) => void; dm: (message: string) => void;
 };
 
-export default function Catalog({ cfg, lang, products, banners, failed, loading, filters: f, setFilters, favs, onFav, onOpen, dm }: Props) {
+export default function Catalog({ cfg, lang, products, banners, now, filters: f, setFilters, favs, onFav, onOpen, dm }: Props) {
   const t = useTranslations();
   // любая смена фильтра возвращает на первую страницу
   const set = (patch: Partial<Filters>) => setFilters({ ...f, page: 1, ...patch });
@@ -98,7 +98,7 @@ export default function Catalog({ cfg, lang, products, banners, failed, loading,
           </div>
         </div>
         {/* баннеры видны всегда, в том числе при выбранной категории и поиске */}
-        <BannerSlides slides={banners} lang={lang} onCategory={(c) => { set({ cats: [c], favs: false, sub: ALL }); window.scrollTo({ top: 0 }); }} dm={dm} />
+        <BannerSlides slides={banners} now={now} lang={lang} onCategory={(c) => { set({ cats: [c], favs: false, sub: ALL }); window.scrollTo({ top: 0 }); }} dm={dm} />
 
         <div className="chips">
           {chip(ALL, t("all"), !f.cats.length && !favsOn, () => set({ cats: [], favs: false, sub: ALL }))}
@@ -118,7 +118,7 @@ export default function Catalog({ cfg, lang, products, banners, failed, loading,
         )}
 
         <div className="sort">
-          <span>{!loading && t("items", { count: list.length })}</span>
+          <span>{t("items", { count: list.length })}</span>
           {sorts.length > 1 && (
             <select value={f.sort} onChange={(e) => set({ sort: e.target.value as Sort })}>
               {sorts.map((k) => <option key={k} value={k}>{t(`sort.${k}`)}</option>)}
@@ -127,10 +127,10 @@ export default function Catalog({ cfg, lang, products, banners, failed, loading,
         </div>
 
         <div className="grid">
-          {shown.map((p) => (
+          {shown.map((p, i) => (
             <button key={p.id} className="card" onClick={() => onOpen(p.id)}>
               <div className={"img" + (p.inStock ? "" : " out")}>
-                {p.photos[0] && <Photo src={thumb(p.photos[0], cfg)} full={p.photos[0]} alt={text(p.raw, "title", lang)} />}
+                {p.photos[0] && <Photo key={p.photos[0]} lazy={i >= 4} src={thumb(p.photos[0], cfg)} full={p.photos[0]} alt={text(p.raw, "title", lang)} />}
                 {!p.inStock ? <span className="tag gray">{t("outOfStock")}</span>
                   : onSale(p, cfg) && <span className="tag">−{Math.round(100 - (p.price * 100) / p.oldPrice)}%</span>}
                 <span className="fav" onClick={(e) => { e.stopPropagation(); onFav(p.id); }}>{favs.includes(p.id) ? "❤️" : "🤍"}</span>
@@ -144,8 +144,8 @@ export default function Catalog({ cfg, lang, products, banners, failed, loading,
           ))}
         </div>
 
-        {!loading && !shown.length && (
-          <div className="empty"><div className="big">{failed ? "⚠️" : "🧥"}</div>{failed ? t("loadError") : t("nothing")}</div>
+        {!shown.length && (
+          <div className="empty"><div className="big">🧥</div>{t("nothing")}</div>
         )}
         <Pager page={page} pages={pages} onPage={(n) => { setFilters({ ...f, page: n }); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
       </div>

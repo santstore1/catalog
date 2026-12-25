@@ -1,7 +1,7 @@
 export const LANGS = ["ru", "en", "pl"] as const;
 export type Lang = (typeof LANGS)[number];
 
-/** Строка товара как она лежит в products.json или в Google Таблице. */
+/** Строка товара как она лежит в Google Таблице. */
 export type Raw = Record<string, unknown>;
 
 export type Product = {
@@ -25,7 +25,8 @@ export type Config = {
   show_prices?: boolean;
   currency?: string;
   dm_link?: string;
-  sheet_csv_url?: string;
+  sheet_csv_url: string;
+  top_brands?: string[][]; // бренды наверху каталога, группами по порядку
   thumbs?: boolean;
   page_size?: number;
 };

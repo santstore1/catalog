@@ -22,5 +22,11 @@
   "currency": "zł",
   "dm_link": "https://t.me/SantStore1?direct",
   "sheet_csv_url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSlrP0hTl83FIOhdYGWg483q00PGtXIbDMKDwAnkyQDWgxeuvcyOOFILbOHgdCT0HdWLaP6dLvKzYXF/pub?gid=1001&single=true&output=csv",
+  "top_brands": [
+    ["Stone Island", "C.P. Company"],
+    ["Ralph Lauren", "Arc'teryx"],
+    ["Rick Owens", "Kiko Kostadinov", "Saint Laurent", "Gucci", "Prada", "Moncler", "Margiela", "Gaultier", "Vivienne Westwood", "ALYX", "Acne Studios", "Givenchy", "Moose Knuckles", "Parajumpers"],
+    ["Stüssy", "Palace", "Our Legacy", "Y-3", "Comme des Garçons", "Burberry", "Barbour", "Salomon", "Patagonia", "The North Face", "Mammut", "Ma.Strum", "Kenzo", "Dsquared2", "McQ", "MCM", "Versace", "Avirex", "032c", "A.P.C.", "Zegna", "Nike ACG", "Evisu", "Coogi"]
+  ],
   "thumbs": true
 }

@@ -7,7 +7,6 @@
   "items": "{count, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}",
   "colorsN": "{count, plural, one {# kolor} few {# kolory} many {# kolorów} other {# koloru}}",
   "nothing": "Nic nie znaleziono",
-  "loadError": "Nie udało się załadować katalogu",
   "size": "Rozmiar",
   "color": "Kolor",
   "description": "Opis",

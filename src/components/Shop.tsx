@@ -5,7 +5,7 @@ import { NextIntlClientProvider, useTranslations } from "next-intl";
 import ru from "@/messages/ru.json";
 import en from "@/messages/en.json";
 import pl from "@/messages/pl.json";
-import { loadBanners, loadShop } from "@/lib/data";
+import { loadCSV, parseProducts } from "@/lib/data";
 import { haptic, openDM, tg } from "@/lib/telegram";
 import { LANGS, type Banners, type Config, type Lang, type NavState, type Product } from "@/lib/types";
 import Header from "./Header";
@@ -32,28 +32,28 @@ function pickLang(cfg: Config): Lang {
   return cfg.default_lang && langs.includes(cfg.default_lang) ? cfg.default_lang : langs[0];
 }
 
-export default function Shop() {
+/** Данные, вшитые в страницу при сборке (page.tsx). */
+type Data = { cfg: Config; banners: Banners; csv: string; builtAt: number };
+
+export default function Shop(data: Data) {
   const [lang, setLang] = useState<Lang>("en");
   return (
     <NextIntlClientProvider locale={lang} messages={MESSAGES[lang]} timeZone="Europe/Warsaw">
-      <App lang={lang} setLang={setLang} />
+      <App {...data} lang={lang} setLang={setLang} />
     </NextIntlClientProvider>
   );
 }
 
-function App({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+function App({ cfg, banners, csv, builtAt, lang, setLang }: Data & { lang: Lang; setLang: (l: Lang) => void }) {
   const t = useTranslations();
-  const [shop, setShop] = useState<{ cfg: Config; products: Product[] } | null>(null);
-  const [banners, setBanners] = useState<Banners>({ strip: [], slides: [] });
-  const [failed, setFailed] = useState(false);
+  const [products, setProducts] = useState<Product[]>(() => parseProducts(csv, cfg));
+  const [now, setNow] = useState(builtAt); // первый кадр обязан совпасть с готовой страницей, время ставим после
   const [nav, setNav] = useState<NavState>({}); // копия history.state
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [favs, setFavs] = useState<string[]>([]);
   const [toastMsg, setToastMsg] = useState<{ text: string; n: number } | null>(null);
   const catalogScroll = useRef(0);
 
-  const cfg = shop?.cfg ?? {};
-  const products = shop?.products ?? [];
   const current = nav.v === "product" ? products.find((p) => p.id === nav.id) : undefined;
 
   const toast = (text: string) => setToastMsg((m) => ({ text, n: (m?.n ?? 0) + 1 }));
@@ -86,16 +86,25 @@ function App({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
     history.scrollRestoration = "manual"; // прокрутку при «назад» восстанавливаем сами
     const onPop = (e: PopStateEvent) => setNav((e.state as NavState | null) ?? {});
     window.addEventListener("popstate", onPop);
-    Promise.all([loadShop(), loadBanners()])
-      .then(([s, b]) => {
-        setShop(s); setBanners(b); setFavs(load<string[]>("favs", [])); setLang(pickLang(s.cfg));
-        document.title = s.cfg.shop_name ?? "";
-        const pid = tg()?.initDataUnsafe?.start_param || new URLSearchParams(location.search).get("product");
-        history.replaceState({}, "", location.pathname); // первый шаг истории — каталог
-        if (pid && s.products.some((p) => p.id === String(pid))) push({ v: "product", id: String(pid) }, "?product=" + encodeURIComponent(pid));
-      })
-      .catch((e) => { console.error(e); setFailed(true); setLang(pickLang({})); });
-    return () => window.removeEventListener("popstate", onPop);
+    const clock = setInterval(() => setNow(Date.now()), 60_000); // таймер «до конца акции»
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- язык, избранное и время есть только в браузере
+    setNow(Date.now()); setFavs(load<string[]>("favs", [])); setLang(pickLang(cfg));
+
+    let pid = tg()?.initDataUnsafe?.start_param || new URLSearchParams(location.search).get("product");
+    const openLinked = (ps: Product[]) => {
+      if (!pid || !ps.some((p) => p.id === pid)) return;
+      push({ v: "product", id: pid }, "?product=" + encodeURIComponent(pid));
+      pid = null;
+    };
+    // setTimeout: Next дополняет history только после этого эффекта, без его пометки «назад» перезагружает страницу
+    const start = setTimeout(() => {
+      history.replaceState({}, "", location.pathname); // первый шаг истории — каталог
+      openLinked(products);
+    });
+    loadCSV(cfg, { cache: "no-store" })
+      .then((fresh) => { const ps = parseProducts(fresh, cfg); setProducts(ps); openLinked(ps); })
+      .catch(console.error); // Google не ответил — остаётся каталог из сборки
+    return () => { window.removeEventListener("popstate", onPop); clearInterval(clock); clearTimeout(start); };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- только один раз при открытии
   }, []);
 
@@ -128,7 +137,7 @@ function App({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   return (
     <>
       <Header
-        cfg={cfg} lang={lang} onLang={changeLang} strip={banners.strip}
+        cfg={cfg} lang={lang} onLang={changeLang} strip={banners.strip} now={now}
         showBack={view === "product"} onBack={() => { haptic(); goBack(); }} onLogo={() => { haptic(); goHome(); }}
       />
       {current ? (
@@ -143,7 +152,7 @@ function App({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
         />
       ) : (
         <Catalog
-          cfg={cfg} lang={lang} products={products} banners={banners.slides} failed={failed} loading={!shop && !failed}
+          cfg={cfg} lang={lang} products={products} banners={banners.slides} now={now}
           filters={filters} setFilters={setFilters} favs={favs} onFav={toggleFav}
           onOpen={(id) => { haptic(); openProduct(id); }} dm={dm}
         />

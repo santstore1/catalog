@@ -17,13 +17,12 @@ const Arrow = ({ dir }: { dir: "prev" | "next" }) => (
  * Пальцем листаются сами по себе; на компьютере — стрелками, точками или перетаскиванием мышью.
  * Каждые 6 секунд перелистываются, если покупатель их не трогал последние 8 секунд.
  */
-export default function BannerSlides({ slides, lang, onCategory, dm }: {
-  slides: Banner[]; lang: Lang; onCategory: (c: string) => void; dm: (message: string) => void;
+export default function BannerSlides({ slides, now, lang, onCategory, dm }: {
+  slides: Banner[]; now: number; lang: Lang; onCategory: (c: string) => void; dm: (message: string) => void;
 }) {
   const t = useTranslations();
   const track = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
-  const [now, setNow] = useState(() => Date.now());
   const touched = useRef(0);
   const drag = useRef<{ x: number; left: number } | null>(null);
   const active = slides.filter((x) => isActive(x, now));
@@ -38,7 +37,6 @@ export default function BannerSlides({ slides, lang, onCategory, dm }: {
 
   useEffect(() => {
     const id = setInterval(() => {
-      setNow(Date.now()); // обновляет таймер «до конца акции»
       if (n > 1 && Date.now() - touched.current > 8000 && track.current) {
         const el = track.current, next = (Math.round(el.scrollLeft / el.clientWidth) + 1) % n;
         el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });

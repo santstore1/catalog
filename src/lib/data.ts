@@ -1,4 +1,4 @@
-import type { Banner, Banners, Config, Lang, Product, Raw } from "./types";
+import type { Banner, Config, Lang, Product, Raw } from "./types";
 
 /** "a, b" или ["a","b"] -> ["a","b"] */
 export const list = (v: unknown): string[] =>
@@ -73,41 +73,36 @@ export function parseCSV(csv: string): Raw[] {
     .map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
 }
 
-const getJSON = (url: string) => fetch(url, { cache: "no-store" }).then((r) => {
-  if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  return r.json();
-});
-
-/** Файлы лежат рядом с сайтом (папка public), поэтому пути относительные. */
-export async function loadShop(): Promise<{ cfg: Config; products: Product[] }> {
-  const cfg: Config = await getJSON("config.json");
-  let raw: Raw[] = [];
-  if (cfg.sheet_csv_url) {
-    try {
-      const r = await fetch(cfg.sheet_csv_url, { cache: "no-store" });
-      const rows = r.ok ? parseCSV(await r.text()) : [];
-      if (rows.some((x) => x.title)) raw = rows; // вместо таблицы может прийти страница ошибки Google
-    } catch { /* Google не ответил — ниже возьмём запасной список */ }
-  }
-  // запасной список вещей, если таблица не подключена или недоступна
-  if (!raw.length) raw = await getJSON("products.json");
-  const products = raw
-    .map(normalize)
-    .filter((p) => ["title", "title_ru", "title_en", "title_pl"].some((k) => p.raw[k]));
-  return { cfg, products };
+/**
+ * Порядок в каталоге: сначала бренды из config.json → top_brands (группа за группой), потом остальные.
+ * Внутри группы аксессуары после одежды и обуви, новые вещи (нижние строки таблицы) первыми.
+ */
+export function ranked(products: Product[], top: string[][] = []): Product[] {
+  const rank = (p: Product) => {
+    const title = text(p.raw, "title", "en").toLowerCase();
+    const group = top.findIndex((brands) => brands.some((b) => title.includes(b.toLowerCase())));
+    return (group < 0 ? top.length : group) * 2 + Number(p.category === "Аксессуары");
+  };
+  return products
+    .map((p, i) => ({ p, i, r: rank(p) }))
+    .sort((a, b) => a.r - b.r || b.i - a.i)
+    .map((x) => x.p);
 }
 
-export async function loadBanners(): Promise<Banners> {
-  try {
-    const b = await getJSON("banners.json");
-    return { strip: b.strip ?? [], slides: b.slides ?? [] };
-  } catch {
-    return { strip: [], slides: [] }; // баннеров может и не быть
-  }
+/** CSV таблицы -> вещи в порядке показа. */
+export const parseProducts = (csv: string, cfg: Config) =>
+  ranked(parseCSV(csv).map(normalize).filter((p) => ["title", "title_ru", "title_en", "title_pl"].some((k) => p.raw[k])), cfg.top_brands);
+
+/** Опубликованный лист таблицы. Ошибка, если вместо таблицы пришла страница ошибки Google. */
+export async function loadCSV(cfg: Config, init?: RequestInit): Promise<string> {
+  const r = await fetch(cfg.sheet_csv_url, init);
+  const csv = r.ok ? await r.text() : "";
+  if (!parseCSV(csv).some((x) => x.title)) throw new Error(`Google Таблица не ответила: ${r.status}`);
+  return csv;
 }
 
 /** Баннер показывается между from и until (оба необязательны). */
-export const isActive = (x: Banner, now = Date.now()) =>
+export const isActive = (x: Banner, now: number) =>
   (!x.from || Date.parse(x.from) <= now) && (!x.until || Date.parse(x.until) > now);
 
 /** images/x.jpg -> images/thumbs/x.jpg (маленькое превью для сетки). */

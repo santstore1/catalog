@@ -7,7 +7,6 @@
   "items": "{count, plural, one {# товар} few {# товара} many {# товаров} other {# товара}}",
   "colorsN": "{count, plural, one {# цвет} few {# цвета} many {# цветов} other {# цвета}}",
   "nothing": "Ничего не найдено",
-  "loadError": "Не удалось загрузить каталог",
   "size": "Размер",
   "color": "Цвет",
   "description": "Описание",
